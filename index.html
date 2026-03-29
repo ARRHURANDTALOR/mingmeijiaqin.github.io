@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>明媚家禽养殖合作社</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, 'Segoe UI', 'PingFang SC', Roboto, sans-serif;
+            /* 背景改为蓝色（可自行调整深浅） */
+            background: linear-gradient(135deg, #1e3c72 0%, #2b4c7c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;  /* 保证图片严格圆形 */
+            background: #f0f0f0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        /* 头像图片样式 */
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;  /* 图片裁剪为圆形区域 */
+        }
+        h1 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        .title {
+            color: #2b4c7c;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .bio {
+            color: #555;
+            line-height: 1.6;
+            margin: 1.2rem 0;
+            padding: 0 0.5rem;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        .social-links a {
+            text-decoration: none;
+            background: #f0f0f0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .social-links a:hover {
+            background: #2b4c7c;
+            color: white;
+            transform: scale(1.05);
+        }
+        button {
+            background: #2b4c7c;
+            border: none;
+            color: white;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background: #1e3c72;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+        .message {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #2b4c7c;
+            min-height: 2.5rem;
+        }
+        footer {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #aaa;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+        @media (max-width: 500px) {
+            .card {
+                padding: 1.5rem;
+            }
+            .avatar {
+                width: 90px;
+                height: 90px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- 头像区域：改为海兰褐蛋鸡图片，请将图片文件放在同目录下，命名为 "chicken.png" -->
+        <div class="avatar">
+            <img src="chicken.png" alt="海兰褐蛋鸡" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23e6b422%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%20font-size%3D%2240%22%3E🐔%3C%2Ftext%3E%3C%2Fsvg%3E'">
+        </div>
+        <h1>欢迎进入明美家禽养殖合作社网上平台</h1>
+        <div class="title">秉持初心理念，打造优秀品牌</div>
+        <div class="bio">
+            该平台处于初步试验阶段<br>
+            如果有任何问题，欢迎指出
+        </div>
+        <div class="social-links">
+            <a id="wechatLink">微信</a>
+            <a id="phoneLink">电话</a>
+            <a id="douyinLink">抖音</a>
+            <a id="qqLink">QQ</a>
+        </div>
+        <button id="aboutBtn">👋 了解我们</button>
+        <div id="messageBox" class="message"></div>
+        <footer>
+            ✨ 每天都在进步一点点 ✨
+        </footer>
+    </div>
+
+    <script>
+        // 获取元素
+        const wechat = document.getElementById('wechatLink');
+        const phone = document.getElementById('phoneLink');
+        const douyin = document.getElementById('douyinLink');
+        const qq = document.getElementById('qqLink');
+        const aboutBtn = document.getElementById('aboutBtn');
+        const msgDiv = document.getElementById('messageBox');
+
+        // 1. 点击微信显示微信号
+        wechat.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('微信号：123456789');
+        });
+
+        // 2. 点击电话显示手机号
+        phone.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('手机号：12345678900');
+        });
+
+        // 3. 点击抖音显示抖音号
+        douyin.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('抖音号：123456789');
+        });
+
+        // 4. 点击QQ显示QQ号
+        qq.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('QQ号：123456789');
+        });
+
+        // 5. 点击“了解我们”按钮：跳转到公司展示界面（暂时留空）
+        aboutBtn.addEventListener('click', () => {
+            // 方式一：跳转到一个新建的 company.html 页面（推荐）
+            window.location.href = 'company.html';
+            // 方式二：如果 company.html 还没创建，先提示用户（如果希望不跳转，可取消上一行，改用下面的 alert）
+            // alert('公司展示界面正在建设中，敬请期待！');
+        });
+
+        // 可选：如果希望点击按钮后也显示一条消息在页面上（非弹窗），可以这样：
+        // 但为了整洁，这里只做跳转，同时清空之前的消息区域
+        // 我们还可以给一个欢迎消息（可选）
+        // msgDiv.innerHTML = '欢迎访问，点击上方链接获取联系方式。';
+    </script>
+</body>
+</html>
